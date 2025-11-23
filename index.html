@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Rural – Manejo Sostenible</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f2f6f7;
+            color: #333;
+        }
+
+        header {
+            background: #2e7d32;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 85%;
+            margin: 40px auto;
+        }
+
+        h2 {
+            color: #2e7d32;
+            margin-top: 40px;
+            border-left: 6px solid #66bb6a;
+            padding-left: 10px;
+        }
+
+        .panel {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .indicator {
+            margin-bottom: 25px;
+        }
+
+        .bar-container {
+            width: 100%;
+            height: 22px;
+            background: #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        /* colores personalizados */
+        .soil { background: #6d4c41; }
+        .water { background: #0288d1; }
+        .biodiv { background: #43a047; }
+        .prod { background: #ffa000; }
+
+        button {
+            background: #2e7d32;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1b5e20;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🌱 Simulador de Producción Rural y Manejo del Ecosistema
+</header>
+
+<div class="container">
+
+    <h2>Configuración del Sistema Productivo</h2>
+
+    <div class="panel">
+        <label>Uso de fertilizantes (químicos)</label>
+        <input type="range" id="fert" min="0" max="100" value="30">
+
+        <label>Uso de agua</label>
+        <input type="range" id="agua" min="0" max="100" value="40">
+
+        <label>Nivel de deforestación</label>
+        <input type="range" id="bosque" min="0" max="100" value="10">
+
+        <label>Tecnología aplicada</label><br>
+        <select id="tecno" style="margin-top:10px; padding:8px; width:100%;">
+            <option value="1">Tradicional</option>
+            <option value="0.7">Sostenible</option>
+            <option value="0.5">Agroecológica</option>
+        </select>
+
+        <button onclick="simular()">Simular Ecosistema</button>
+    </div>
+
+    <h2>Indicadores Ambientales y Productivos</h2>
+
+    <div class="panel">
+        <div class="indicator">
+            <strong>Salud del suelo</strong>
+            <div class="bar-container">
+                <div id="sueloBar" class="bar soil"></div>
+            </div>
+        </div>
+
+        <div class="indicator">
+            <strong>Contaminación del agua</strong>
+            <div class="bar-container">
+                <div id="aguaBar" class="bar water"></div>
+            </div>
+        </div>
+
+        <div class="indicator">
+            <strong>Biodiversidad del ecosistema</strong>
+            <div class="bar-container">
+                <div id="biodivBar" class="bar biodiv"></div>
+            </div>
+        </div>
+
+        <div class="indicator">
+            <strong>Productividad del sistema</strong>
+            <div class="bar-container">
+                <div id="prodBar" class="bar prod"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 – Simulador desarrollado para Ingeniería y Desarrollo Regional
+</footer>
+
+<script>
+function simular() {
+    let fertil = Number(document.getElementById("fert").value);
+    let agua = Number(document.getElementById("agua").value);
+    let bosque = Number(document.getElementById("bosque").value);
+    let tecno = Number(document.getElementById("tecno").value);
+
+    // Cálculos mejorados
+    let saludSuelo = Math.max(0, 100 - fertil * 0.4 - bosque * 0.2 + (20 * (1 - tecno)));
+    let contAgua = Math.min(100, fertil * 0.6 + agua * 0.3);
+    let biodiversidad = Math.max(0, 100 - bosque * 0.7 - fertil * 0.15 + (25 * (1 - tecno)));
+    let productividad = Math.min(100, (100 - bosque * 0.5) * tecno - fertil * 0.1 + agua * 0.3);
+
+    // Actualización de barras
+    document.getElementById("sueloBar").style.width = saludSuelo + "%";
+    document.getElementById("aguaBar").style.width = contAgua + "%";
+    document.getElementById("biodivBar").style.width = biodiversidad + "%";
+    document.getElementById("prodBar").style.width = productividad + "%";
+}
+</script>
+
+</body>
+</html>
